@@ -26,13 +26,7 @@ describe('retryAsync', () => {
 
         const promise = retryAsync(fn, { retries: 3, delay: 100 });
 
-        // First attempt fails, waits 100ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(100);
-
-        // Second attempt fails, waits 200ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(200);
+        await jest.runAllTimersAsync();
 
         const result = await promise;
         expect(result).toBe('success');
@@ -43,19 +37,13 @@ describe('retryAsync', () => {
         const error = new Error('fail');
         const fn = jest.fn().mockRejectedValue(error);
 
-        const promise = retryAsync(fn, { retries: 2, delay: 100 });
+        // Use real timers for this test to avoid fake-timer/microtask ordering issues
+        jest.useRealTimers();
 
-        // Attempt 1 fails, waits 100ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(100);
-
-        // Attempt 2 fails, waits 200ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(200);
-
-        // Attempt 3 fails, throws
-        await expect(promise).rejects.toThrow('fail');
+        await expect(retryAsync(fn, { retries: 2, delay: 1 })).rejects.toThrow('fail');
         expect(fn).toHaveBeenCalledTimes(3);
+
+        jest.useFakeTimers();
     });
 
     it('should stop retrying on 4xx errors by default', async () => {

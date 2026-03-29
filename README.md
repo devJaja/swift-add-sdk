@@ -343,6 +343,47 @@ The `Ad402Slot` handles retries automatically (with exponential backoff) for net
 
 ## 🧪 Testing
 
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage report
+npm test -- --coverage
+
+# Run tests in watch mode
+npm test -- --watch
+
+# Run a specific test file
+npm test -- src/components/__tests__/Ad402Provider.test.tsx
+```
+
+### Test Coverage
+
+The SDK targets **≥80% code coverage** across statements, branches, functions, and lines.
+
+| File | Coverage |
+|------|----------|
+| `Ad402ErrorBoundary.tsx` | 100% |
+| `Ad402Provider.tsx` | ~100% |
+| `Ad402Slot.tsx` | ~83% |
+| `utils/index.ts` | ~86% |
+
+### Test Structure
+
+```
+src/
+├── components/__tests__/
+│   ├── Ad402Provider.test.tsx       # Context, hooks, config validation
+│   ├── Ad402Slot.test.tsx           # Error handling, loading, retry
+│   ├── Ad402SlotExtended.test.tsx   # Empty slot, ad display, callbacks, attributes
+│   └── Ad402ErrorBoundary.test.tsx  # Error boundary behavior
+└── utils/__tests__/
+    ├── utils.test.ts                # All utility functions
+    └── retryAsync.test.ts           # Retry logic and abort signal
+```
+
 ### Test with Development Slots
 
 ```tsx

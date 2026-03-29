@@ -110,7 +110,9 @@ export interface Ad402ProviderProps {
 }
 
 // Slot Props
-export interface Ad402SlotProps extends Ad402SlotConfig {
+export interface Ad402SlotProps extends Omit<Ad402SlotConfig, 'size' | 'price'> {
+  size?: Ad402SlotConfig['size'];
+  price?: string;
   /** Callback when slot is clicked */
   onSlotClick?: (slotId: string) => void;
   /** Callback when ad is loaded */
